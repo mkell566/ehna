@@ -1,0 +1,30 @@
+(()=>{
+const q=i=>document.getElementById(i);
+document.addEventListener("ehna",async()=>{
+const ref=window.ehnaRoom.child("shared"),me=firebase.auth().currentUser.uid;
+const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(q("code").value+"|"+me));
+const topic="ehna-"+Array.from(new Uint8Array(bytes).slice(0,12),b=>b.toString(16).padStart(2,"0")).join("");
+let other="";
+ref.on("value",v=>{const d=v.val()||{},k=Object.keys(d).find(k=>k.startsWith("ntfy_")&&k!=="ntfy_"+me);other=k?JSON.parse(d[k]):""});
+ref.child("ntfy_"+me).set(JSON.stringify(topic)).catch(()=>{});
+q("topic").textContent=topic;
+q("copyTopic").onclick=async()=>{try{await navigator.clipboard.writeText(topic);q("copyTopic").textContent="اتنسخ ✓"}catch(e){}};
+const last={};
+const send=text=>{if(!/^ehna-[0-9a-f]{24}$/.test(other)||Date.now()-(last[text]||0)<30000)return;last[text]=Date.now();
+const u=new URLSearchParams({title:"إحنا 💞",click:location.origin+location.pathname});
+fetch("https://ntfy.sh/"+other+"?"+u,{method:"POST",body:text}).catch(()=>{})};
+const on=(type,id,text,ok)=>q(id).addEventListener(type,e=>{if(!ok||ok(e))send(text)},true);
+const filled=i=>()=>q(i).value.trim()!=="",btn=e=>!!e.target.closest("button");
+on("submit","f","رسالة جديدة 💬",filled("msg"));
+on("submit","gf","ورقة جديدة في برطمان الامتنان 🫙",filled("thx"));
+on("submit","lf","حلم جديد في القائمة ✨",filled("item"));
+on("submit","af","حبيبك جاوب سؤال اليوم 👀",filled("ans"));
+on("click","miss","وحشتني 💗");
+on("click","moods","حبيبك غيّر المود",btn);
+on("click","coupons","نشاط في كوبونات الحب 🎟️",btn);
+on("click","lock","رسالة مقفولة جديدة 🔒",filled("letter"));
+on("click","xo","دورك في إكس أو 🎮",btn);
+on("click","share","تحديث في مشاركة الموقع 📍");
+on("change","phFile","صورة جديدة في الألبوم 📸");
+});
+})();
