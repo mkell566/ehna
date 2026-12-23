@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إحنا</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7b1f55">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="نموذج تجريبي لتطبيق لشخصين: عدّادات مناسبات، مود اليوم، أفكار خروجات، قائمة أحلام، رسالة مقفولة، خريطة تجريبية وشات. تصميم حديث بتدرجات وردية وبنفسجية وشريط تنقل سفلي.">
+<style>
+:root{--bg:#fbf5fa;--card:#fff;--ink:#2a1630;--mute:#806b86;--line:#eedcea;--a:#e0407b;--b:#7b4dff;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#120a18;--card:#1f1329;--ink:#f6eafa;--mute:#b49fbc;--line:#3a2747}}
+body{margin:0;background:radial-gradient(circle at top right,color-mix(in srgb,var(--a) 22%,var(--bg)),var(--bg) 55%);min-height:100vh;color:var(--ink);font:16px/1.7 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:16px 16px 96px}
+section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #7b4dff14}
+h2{font-size:17px;margin:0 0 8px}small{color:var(--mute)}
+button,input,select,textarea{font:inherit;border-radius:14px;border:1px solid var(--line);padding:9px 12px;background:var(--card);color:var(--ink);max-width:100%;box-sizing:border-box}
+button{cursor:pointer}.go{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on);border:0}
+.hero{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on);border:0;text-align:center}.clock{direction:ltr;display:flex;justify-content:center;gap:6px;margin:8px 0}
+.clock div{text-align:center;background:#0d0614;color:#ff8fc0;border-radius:12px;padding:6px 0;width:64px;font:700 28px/1.3 ui-monospace,monospace;text-shadow:0 0 8px #ff4f9a}
+.clock small{display:block;font:12px system-ui;color:#d9c3e2;text-shadow:none}
+#xo{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center}#xo button{height:64px;font-size:28px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:430px;margin:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px}
+nav button{flex:1;border:0}nav button[aria-current=true]{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on)}
+.bubble{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on);border-radius:18px 18px 4px 18px;padding:5px 12px;margin:6px 0;width:fit-content;max-width:85%;overflow-wrap:anywhere}
+.pop{position:fixed;bottom:80px;font-size:28px;color:var(--a);animation:up 1.6s ease-out forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-70vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pop{display:none}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+section{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.hero{background:linear-gradient(135deg,var(--a),var(--b),var(--a));background-size:200% 200%;animation:flow 6s ease infinite alternate}
+@keyframes flow{to{background-position:100% 100%}}
+#gate{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#2a0f35,#7b1f55);color:#fff}
+#gate[hidden]{display:none}#gate span{font-size:88px;animation:beat 1.2s infinite}
+@keyframes beat{15%{transform:scale(1.2)}30%{transform:scale(1)}}
+#snd{position:fixed;top:12px;left:12px;z-index:5;border-radius:50%;width:46px;height:46px;padding:0}
+#pick{position:fixed;top:12px;left:66px;z-index:5;border-radius:50%;width:46px;height:46px;padding:0}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+<div id="gate"><span>💞</span><h2 style="font-size:28px">إحنا</h2><button class="go" id="enter" style="font-size:20px;padding:12px 36px">ادخل</button></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<button id="snd" aria-label="تشغيل أو إيقاف الموسيقى">🔇</button>
+<button id="pick" aria-label="اختار أغنيتك">🎵</button><input type="file" id="song" accept="audio/*" hidden>
+<main>
+<h1 style="margin:4px 0">إحنا 💞</h1>
+<small>نسخة تجريبية: كل حاجة محفوظة على موبايلك بس</small>
+
+<div data-tab="home">
+<section class="hero"><span id="nextName"></span><div class="clock" id="nextClock"></div></section>
+<section><h2>مناسباتنا</h2><div id="dates"></div></section>
+<section><h2>أيامنا سوا</h2><div class="row"><label for="start">بدأنا يوم</label><input type="date" id="start"></div><p id="together" style="margin:8px 0 0"></p></section>
+<section><h2>مودي النهارده</h2><div class="row" id="moods"></div></section>
+<section style="text-align:center"><button class="go" id="miss" style="font-size:20px;padding:14px 32px">وحشتني 💗</button></section>
+</div>
+
+<div data-tab="fun" hidden>
+<section><h2>كوبونات حب 🎟️</h2><div class="row" id="coupons"></div></section>
+<section><h2>برطمان الامتنان 🫙</h2><form id="gf" class="row"><input id="thx" placeholder="شكراً إنك..." aria-label="شكر" style="flex:1;min-width:0"><button class="go">حط</button></form><p id="jar"></p><button id="pull">طلّع ورقة</button></section>
+<section><h2>لغة حبك إيه؟ 💝</h2><p>أكتر حاجة بتفرحك؟</p><div class="row" id="lang"></div><p id="langOut"></p></section>
+<section style="text-align:center"><h2>إكس أو (على نفس الموبايل)</h2><div id="xo"></div><p id="turn"></p><button id="reset">من الأول</button></section>
+<section><h2>سؤال اليوم</h2><p id="q"></p></section>
+<section><h2>نعمل إيه النهارده؟</h2><p id="idea">دوس وهختارلكم فكرة</p><button class="go" id="spin">اختار 🎲</button></section>
+<section><h2>قائمة أحلامنا</h2><div id="list"></div><form id="lf" class="row"><input id="item" placeholder="حلم جديد" aria-label="حلم جديد" style="flex:1;min-width:0"><button class="go">ضيف</button></form></section>
+<section><h2>رسالة مقفولة 🔒</h2><textarea id="letter" rows="3" style="width:100%" placeholder="اكتب رسالة تتفتح يوم المناسبة" aria-label="الرسالة"></textarea><div class="row"><select id="when" aria-label="تتفتح يوم"></select><button class="go" id="lock">اقفلها</button></div><div id="caps"></div></section>
+</div>
+
+<div data-tab="map" hidden><section><h2>موقعنا 📍</h2>
+<div class="row"><input id="who" placeholder="اسمك" aria-label="اسمك"><input id="code" placeholder="الكود السري بينكم" aria-label="الكود السري" dir="ltr"><button class="go" id="join">دخول</button><button id="share" disabled>شارك موقعي</button></div>
+<p id="locMsg"></p><div id="map" hidden style="height:320px;border-radius:16px;direction:ltr"></div></section></div>
+
+<div data-tab="chat" hidden><section><h2>شاتنا</h2><div id="log" style="min-height:200px"></div><form id="f" class="row"><input id="msg" placeholder="اكتب رسالة" aria-label="رسالة" style="flex:1;min-width:0"><button class="go">إرسال</button></form></section></div>
+<div data-tab="deen" hidden>
+<section><h2>مواعيد الصلاة 🕌</h2><select id="city" aria-label="المدينة"></select><p><small id="pday"></small></p><div id="times"></div></section>
+<section><h2>الأذكار 📿</h2><div class="row" id="azTabs"></div><p><small>دوس على العدّاد مع كل مرة</small></p><div id="az"></div></section>
+</div>
+</main>
+<nav><button data-go="home" aria-current="true">الرئيسية</button><button data-go="fun">لحظاتنا</button><button data-go="map">الموقع</button><button data-go="chat">الشات</button><button data-go="deen">ديني</button></nav>
+<script>
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+const occ=[["عيد ميلادي",1,4],["عيد ميلاد حبيبي",16,3],["يومنا المميز",1,7]].map(([name,d,m])=>{const t=new Date(today.getFullYear(),m-1,d);if(t<today)t.setFullYear(t.getFullYear()+1);return{name,d,m,t,left:Math.round((t-today)/864e5)}}).sort((a,b)=>a.left-b.left);
+$("nextName").textContent="أقرب مناسبة: "+occ[0].name;
+const clocks=[];
+const makeClock=(box,o)=>clocks.push([box,o,["يوم","ساعة","دقيقة","ثانية"].map(u=>{const d=document.createElement("div"),b=el("span","00");d.append(b,el("small",u));box.append(d);return b})]);
+makeClock($("nextClock"),occ[0]);
+occ.forEach((o,i)=>{const c=el("div","","clock");$("dates").append(el("div",`${o.name} (${o.d}/${o.m})`),c);makeClock(c,o);$("when").add(new Option(o.name,i))});
+const tick=()=>{clocks.forEach(([box,o,p])=>{const s=Math.max(0,Math.floor((o.t-Date.now())/1000));[s/86400|0,(s/3600|0)%24,(s/60|0)%60,s%60].forEach((v,i)=>p[i].textContent=String(v).padStart(2,"0"))})};tick();setInterval(tick,1000);
+let used=load("coupons",[]);
+["حضن كبير 🤗","عزومة على آيس كريم 🍦","إنت تختار الفيلم 🎬","مكالمة طويلة 📞","مسامحة فورية 🕊️"].forEach(c=>{const b=el("button",c,"go");const paint=()=>{const u=used.includes(c);b.className=u?"":"go";b.textContent=u?c+" ✓":c};b.onclick=()=>{used=used.includes(c)?used.filter(x=>x!==c):[...used,c];save("coupons",used);paint()};paint();$("coupons").append(b)});
+let jar=load("jar",[]);const jarCount=()=>$("jar").textContent=`في البرطمان ${jar.length} ورقة`;jarCount();
+$("gf").onsubmit=e=>{e.preventDefault();const t=$("thx").value.trim();if(!t)return;jar.push(t);save("jar",jar);$("thx").value="";jarCount()};
+$("pull").onclick=()=>{if(jar.length)$("jar").textContent="💛 "+jar[Math.random()*jar.length|0]};
+[["كلمة حلوة","كلام التقدير"],["وقت سوا","الوقت المميز"],["هدية","الهدايا"],["مساعدة","أفعال الخدمة"],["حضن","التلامس"]].forEach(([a,r])=>{const b=el("button",a);b.onclick=()=>{save("lang",r);$("langOut").textContent="لغتك: "+r};$("lang").append(b)});
+if(load("lang",""))$("langOut").textContent="لغتك: "+load("lang","");
+let board,player;const cells=[...Array(9)].map((_,i)=>{const b=el("button","");b.setAttribute("aria-label","خانة "+(i+1));b.onclick=()=>{if(board[i]||won())return;board[i]=player;b.textContent=player;if(won())$("turn").textContent=player+" كسب 🎉";else if(board.every(x=>x))$("turn").textContent="تعادل";else{player=player==="💗"?"💜":"💗";$("turn").textContent="دور "+player}};$("xo").append(b);return b});
+const won=()=>["012","345","678","036","147","258","048","246"].some(l=>board[l[0]]&&board[l[0]]===board[l[1]]&&board[l[1]]===board[l[2]]);
+const reset=()=>{board=Array(9).fill("");player="💗";cells.forEach(c=>c.textContent="");$("turn").textContent="دور 💗"};$("reset").onclick=reset;reset();
+const count=()=>{const v=$("start").value;if(!v)return $("together").textContent="اختار التاريخ";const days=Math.floor((today-new Date(v+"T00:00"))/864e5);$("together").textContent=days>=0?`بقالنا ${days} يوم سوا 💫`:"التاريخ لسه ما جاش"};
+$("start").value=load("start","");$("start").onchange=()=>{save("start",$("start").value);count()};count();
+["😍","😊","😴","😔","😤"].forEach(m=>{const b=el("button",m);const paint=()=>[...$("moods").children].forEach(x=>x.className=x.textContent===load("mood","")?"go":"");b.onclick=()=>{save("mood",m);paint()};$("moods").append(b);paint()});
+$("miss").onclick=()=>{for(let i=0;i<10;i++){const h=el("span","💗","pop");h.style.left=Math.random()*90+"vw";h.style.animationDelay=i*.08+"s";document.body.append(h);setTimeout(()=>h.remove(),2800)}};
+const qs=["إيه أكتر موقف ضحكنا فيه سوا؟","نفسك نروح فين مع بعض؟","إيه حاجة صغيرة بعملها بتفرحك؟","إيه أول انطباع أخدته عني؟","إيه حلمك السنة الجاية؟"];
+$("q").textContent=qs[Math.floor(today/864e5)%qs.length];
+const ideas=["كل واحد يعمل قايمة أغاني للتاني","اتفرجوا على فيلم سوا في نفس الوقت","تحدي: أحلى صورة للسما","كل واحد يحكي ذكرى من طفولته","ارسموا بعض في دقيقة"];
+$("spin").onclick=()=>{let t;do t=ideas[Math.random()*ideas.length|0];while(t===$("idea").textContent);$("idea").textContent=t};
+let items=load("list",[]);
+const drawList=()=>{$("list").replaceChildren(...items.map(it=>{const l=document.createElement("label"),c=document.createElement("input");l.style.display="block";c.type="checkbox";c.checked=it.done;c.onchange=()=>{it.done=c.checked;save("list",items)};l.append(c," "+it.t);return l}))};drawList();
+$("lf").onsubmit=e=>{e.preventDefault();const t=$("item").value.trim();if(!t)return;items.push({t,done:false});save("list",items);$("item").value="";drawList()};
+let caps=load("caps",[]);
+const drawCaps=()=>{$("caps").replaceChildren(...caps.map(c=>el("p",today>=new Date(c.at)?`💌 ${c.text}`:`🔒 رسالة لـ${c.name}`)))};drawCaps();
+$("lock").onclick=()=>{const text=$("letter").value.trim();if(!text)return;const o=occ[$("when").value];caps.push({text,name:o.name,at:o.t.getTime()});save("caps",caps);$("letter").value="";drawCaps()};
+const bubble=t=>$("log").append(el("div",t,"bubble"));let chat=load("ehna",[]);chat.forEach(bubble);
+$("f").onsubmit=e=>{e.preventDefault();const t=$("msg").value.trim();if(!t)return;bubble(t);chat.push(t);save("ehna",chat.slice(-50));$("msg").value=""};
+["letter","item","msg"].forEach(i=>{$(i).value=load("draft_"+i,"");$(i).oninput=()=>save("draft_"+i,$(i).value)});
+document.addEventListener("submit",()=>["item","msg"].forEach(i=>save("draft_"+i,$(i).value)));
+$("lock").addEventListener("click",()=>save("draft_letter",$("letter").value));
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.dataset.tab!==b.dataset.go);document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-current",x===b));scrollTo(0,0)});
+
+// خلفية متحركة: قلوب ونجوم
+const cv=$("bg"),cx=cv.getContext("2d");let W,H;
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener("resize",size);
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const parts=[...Array(34)].map((_,i)=>({x:Math.random(),y:Math.random(),s:10+Math.random()*18,v:.0005+Math.random()*.0012,c:["💗","💜","✨","🌸"][i%4],p:Math.random()*6}));
+const draw=t=>{cx.clearRect(0,0,W,H);cx.globalAlpha=.4;for(const q of parts){q.y-=still?0:q.v;if(q.y<-.05){q.y=1.05;q.x=Math.random()}cx.font=q.s+"px system-ui";cx.fillText(q.c,q.x*W+Math.sin(t/900+q.p)*18,q.y*H)}if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw);
+// موسيقى أصلية متولدة بالكود (صوت صندوق موسيقى)
+let ac,out,timer,step=0,next=0;
+const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]];
+const note=(m,t,len,vol)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len)};
+const play=()=>{while(next<ac.currentTime+.5){const ch=chords[(step/8|0)%4];if(step%8===0)ch.forEach(m=>note(m-12,next,3,.04));note(ch[[0,1,2,3,2,1,3,2][step%8]]+12,next,1.2,.09);step++;next+=.36}};
+let on=false;
+const song=new Audio("song.mp3");song.loop=true;let mine=true;
+const music=want=>{try{clearInterval(timer);song.pause();if(ac)ac.suspend();on=want;$("snd").textContent=on?"🔊":"🔇";if(!want)return;if(mine)return void song.play().catch(()=>{on=false;$("snd").textContent="🔇"});if(!ac){ac=new AudioContext();out=ac.createGain();out.connect(ac.destination)}ac.resume();next=ac.currentTime+.1;timer=setInterval(play,100);play()}catch(e){}};
+const setSong=f=>{if(song.src.startsWith("blob:"))URL.revokeObjectURL(song.src);song.src=URL.createObjectURL(f);mine=true};
+const store=(mode,fn)=>{try{const r=indexedDB.open("ehna",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>fn(r.result.transaction("f",mode).objectStore("f"))}catch(e){}};
+store("readonly",st=>{const g=st.get("song2");g.onsuccess=()=>{if(g.result){setSong(g.result);if(on)music(true)}}});
+$("pick").onclick=()=>$("song").click();
+$("song").onchange=()=>{const f=$("song").files[0];if(!f)return;setSong(f);store("readwrite",st=>st.put(f,"song2"));music(true)};
+$("snd").onclick=()=>music(!on);
+$("enter").onclick=()=>{$("gate").hidden=true;music(true)};
+document.addEventListener("visibilitychange",()=>{if(!on)return;if(mine)document.hidden?song.pause():song.play();else if(ac)document.hidden?ac.suspend():ac.resume()});
+
+// مواعيد الصلاة: حساب فلكي بطريقة الهيئة المصرية العامة للمساحة
+const cities=[["المنصورة",31.04,31.38],["القاهرة",30.04,31.24],["الإسكندرية",31.2,29.92],["طنطا",30.79,31],["الزقازيق",30.59,31.5],["دمياط",31.42,31.81],["بورسعيد",31.26,32.3],["الإسماعيلية",30.6,32.27],["السويس",29.97,32.55],["الفيوم",29.31,30.84],["المنيا",28.11,30.75],["أسيوط",27.18,31.18],["سوهاج",26.56,31.69],["قنا",26.16,32.72],["الأقصر",25.69,32.64],["أسوان",24.09,32.9]];
+const R=Math.PI/180,sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R);
+const prayers=(date,lat,lng)=>{const base=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()),d=base/864e5+2440588-2451545-lng/360;
+const g=357.529+.98560028*d,q=(280.459+.98564736*d)%360,L=q+1.915*sin(g)+.02*sin(2*g),e=23.439-.00000036*d;
+const ra=(Math.atan2(cos(e)*sin(L),cos(L))/R/15+24)%24,dec=Math.asin(sin(e)*sin(L))/R;
+let eq=q/15-ra;if(eq>12)eq-=24;if(eq<-12)eq+=24;const noon=12-lng/15-eq;
+const T=a=>Math.acos((-sin(a)-sin(lat)*sin(dec))/(cos(lat)*cos(dec)))/R/15;
+const asr=Math.atan(1/(1+Math.tan(Math.abs(lat-dec)*R)))/R;
+return[["الفجر",noon-T(19.5)],["الشروق",noon-T(.833)],["الظهر",noon],["العصر",noon+T(-asr)],["المغرب",noon+T(.833)],["العشاء",noon+T(17.5)]].map(([n,h])=>[n,new Date(base+Math.round(h*60)*6e4)])};
+const fmt=t=>t.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
+cities.forEach((c,i)=>$("city").add(new Option(c[0],i)));$("city").value=load("city",0);
+const drawTimes=()=>{const now=new Date(),c=cities[$("city").value]||cities[0],list=prayers(now,c[1],c[2]),nx=list.find(([n,t])=>t>now&&n!=="الشروق");
+$("pday").textContent=now.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
+$("times").replaceChildren(...list.map(([n,t])=>{const r=el("div","",nx&&nx[0]===n?"bubble":"");r.style.cssText="display:flex;justify-content:space-between;width:auto;max-width:none;padding:4px 12px";r.append(el("span",n),el("span",fmt(t)));return r}))};
+$("city").onchange=()=>{save("city",$("city").value);drawTimes()};drawTimes();setInterval(drawTimes,30000);
+const kursi=["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1];
+const quls=["سورة الإخلاص وسورة الفلق وسورة الناس",3];
+const sayyid=["اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",1];
+const bism=["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",3];
+const radit=["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً",3];
+const azkar={
+"الصباح":[kursi,quls,["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",1],sayyid,bism,radit,["سبحان الله وبحمده",100]],
+"المساء":[kursi,quls,["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",1],sayyid,bism,radit,["أعوذ بكلمات الله التامات من شر ما خلق",3]],
+"بعد الصلاة":[["أستغفر الله",3],["اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام",1],["سبحان الله",33],["الحمد لله",33],["الله أكبر",33],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",1],kursi],
+"النوم":[["باسمك اللهم أموت وأحيا",1],kursi,quls,["اللهم قني عذابك يوم تبعث عبادك",3],["سبحان الله",33],["الحمد لله",33],["الله أكبر",34]]};
+const showAz=k=>{[...$("azTabs").children].forEach(b=>b.className=b.textContent===k?"go":"");$("az").replaceChildren(...azkar[k].map(([t,num])=>{let left=num;const d=el("div",""),b=el("button",String(num),"go");d.style.cssText="border-bottom:1px solid var(--line);padding:10px 0";b.onclick=()=>{if(left>0)left--;b.textContent=left||"✓"};d.append(el("p",t),b);return d}))};
+Object.keys(azkar).forEach(k=>{const b=el("button",k);b.onclick=()=>showAz(k);$("azTabs").append(b)});showAz(new Date().getHours()<15?"الصباح":"المساء");
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="location.js"></script>
+</body>
+</html>
