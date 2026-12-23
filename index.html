@@ -88,7 +88,7 @@ nav button{background:none;display:flex;flex-direction:column;align-items:center
 <section><h2>كوبونات حب 🎟️</h2><div class="row" id="coupons"></div></section>
 <section><h2>برطمان الامتنان 🫙</h2><form id="gf" class="row"><input id="thx" placeholder="شكراً إنك..." aria-label="شكر" style="flex:1;min-width:0"><button class="go">حط</button></form><p id="jar"></p><button id="pull">طلّع ورقة</button></section>
 <section><h2>لغة حبك إيه؟ 💝</h2><p>أكتر حاجة بتفرحك؟</p><div class="row" id="lang"></div><p id="langOut"></p></section>
-<section style="text-align:center"><h2>إكس أو (على نفس الموبايل)</h2><div id="xo"></div><p id="turn"></p><button id="reset">من الأول</button></section>
+<section style="text-align:center"><h2>إكس أو</h2><div id="xo"></div><p id="turn"></p><button id="reset">من الأول</button></section>
 <section><h2>سؤال اليوم</h2><p id="q"></p></section>
 <section><h2>نعمل إيه النهارده؟</h2><p id="idea">دوس وهختارلكم فكرة</p><button class="go" id="spin">اختار 🎲</button></section>
 <section><h2>قائمة أحلامنا</h2><div id="list"></div><form id="lf" class="row"><input id="item" placeholder="حلم جديد" aria-label="حلم جديد" style="flex:1;min-width:0"><button class="go">ضيف</button></form></section>
@@ -209,6 +209,7 @@ Object.keys(azkar).forEach(k=>{const b=el("button",k);b.onclick=()=>showAz(k);$(
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="config.js?v=4"></script>
 <script src="photos.js?v=4"></script>
+<script src="sync.js?v=6"></script>
 <script src="chat.js?v=5"></script>
 <script src="location.js?v=5"></script>
 </body>
