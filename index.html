@@ -60,6 +60,7 @@ nav button{background:none;display:flex;flex-direction:column;align-items:center
 .banner{text-align:center;margin:-4px 0 12px}.banner svg{width:110px;height:110px;color:var(--g)}.ring{transform-origin:60px 60px;animation:spin 30s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #who,#code{flex:1 1 140px;text-align:center}#join,#share{flex:1;padding:12px}
+#album{columns:2;column-gap:10px;margin-top:12px}#album div{break-inside:avoid;margin-bottom:10px;border:2px solid var(--g);border-radius:18px;padding:4px}#album img{width:100%;border-radius:13px;display:block}#album button{font-size:12px;padding:2px 10px;margin-top:4px}
 #locMsg{text-align:center;color:var(--mute)}
 #map{border:3px solid var(--g);border-radius:28px!important;box-shadow:0 0 0 6px #e9b87222,0 12px 30px #0008}
 </style>
@@ -76,6 +77,7 @@ nav button{background:none;display:flex;flex-direction:column;align-items:center
 
 <div data-tab="home">
 <section class="hero"><span id="nextName"></span><div class="clock" id="nextClock"></div></section>
+<section style="text-align:center"><h2>ألبومنا 📸</h2><p id="phMsg">ادخلوا بالكود من تبويب «الموقع» عشان الصور تظهر</p><button class="go" id="addPh" disabled>ضيف صورة</button><input type="file" id="phFile" accept="image/*" hidden><div id="album"></div></section>
 <section><h2>مناسباتنا</h2><div id="dates"></div></section>
 <section><h2>أيامنا سوا</h2><div class="row"><label for="start">بدأنا يوم</label><input type="date" id="start"></div><p id="together" style="margin:8px 0 0"></p></section>
 <section><h2>مودي النهارده</h2><div class="row" id="moods"></div></section>
@@ -206,6 +208,7 @@ Object.keys(azkar).forEach(k=>{const b=el("button",k);b.onclick=()=>showAz(k);$(
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="config.js"></script>
+<script src="photos.js"></script>
 <script src="location.js"></script>
 </body>
 </html>
