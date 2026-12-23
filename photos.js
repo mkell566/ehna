@@ -1,8 +1,9 @@
 (()=>{
 const $=i=>document.getElementById(i),say=t=>$("phMsg").textContent=t;
+$("addPh").onclick=()=>say("لسه ما دخلتش بالكود: افتح «الموقع» ودوس «دخول». "+$("locMsg").textContent);
 document.addEventListener("ehna",()=>{
 const ref=window.ehnaRoom.child("photos"),boxes={};
-$("addPh").disabled=false;say("صوركم الخاصة 💛");
+say("صوركم الخاصة 💛");
 ref.on("child_added",v=>{const d=document.createElement("div"),i=new Image(),x=document.createElement("button");
 i.src=v.val();i.alt="صورة";x.textContent="✕";x.setAttribute("aria-label","مسح الصورة");
 let sure=false;x.onclick=()=>{if(!sure){sure=true;x.textContent="تأكيد المسح؟";return}ref.child(v.key).remove()};

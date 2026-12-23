@@ -25,4 +25,5 @@ const stop=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=nu
 $("share").onclick=()=>{if(watch!==null)return stop();
 $("share").textContent="وقّف المشاركة";say("موقعك بيتشارك طول ما التطبيق مفتوح");
 watch=navigator.geolocation.watchPosition(p=>room.child("loc/"+slot).set({lat:p.coords.latitude,lng:p.coords.longitude,name:$("who").value.trim(),at:Date.now()}).catch(e=>say(e.message)),()=>{stop();say("اسمح للتطبيق بالوصول للموقع")},{enableHighAccuracy:true})};
+if($("code").value&&$("who").value)$("join").onclick();
 })();
