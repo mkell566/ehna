@@ -1,12 +1,16 @@
 (()=>{
-const $=i=>document.getElementById(i),say=t=>$("locMsg").textContent=t;
+const $=i=>document.getElementById(i),say=t=>{$("locMsg").textContent=t;if(!window.ehnaRoom)$("phMsg").textContent=t};
 const cfg=window.FIREBASE_CONFIG;
 if(!cfg)return say("لسه محتاج إعدادات Firebase في ملف config.js");
 if(!window.firebase||!window.L)return say("محتاج نت عشان الخريطة تشتغل");
 firebase.initializeApp(cfg);
 const db=firebase.database(),marks={};let room,slot,watch=null,map;
 const get=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-$("code").value=get("code");$("who").value=get("who");
+const h=location.hash.slice(1);
+const fresh=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>"abcdefghjkmnpqrstuvwxyz23456789"[x%31]).join("");
+$("code").value=/^[A-Za-z0-9]{10,40}$/.test(h)?h:get("code")||fresh();$("who").value=get("who")||"حبيبي";set("code",$("code").value);
+$("who").onchange=()=>set("who",$("who").value.trim());
+$("invite").onclick=async()=>{const u=location.origin+location.pathname+"#"+$("code").value;try{if(navigator.share)await navigator.share({url:u});else{await navigator.clipboard.writeText(u);say("اللينك اتنسخ، ابعته لحبيبك")}}catch(e){say(u)}};
 const show=data=>{for(const s of["a","b"]){const p=data&&data[s];
 if(!p){if(marks[s]){marks[s].remove();delete marks[s]}continue}
 const label=document.createElement("span");label.textContent=p.name+" • "+new Date(p.at).toLocaleString("ar-EG");
@@ -25,5 +29,5 @@ const stop=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=nu
 $("share").onclick=()=>{if(watch!==null)return stop();
 $("share").textContent="وقّف المشاركة";say("موقعك بيتشارك طول ما التطبيق مفتوح");
 watch=navigator.geolocation.watchPosition(p=>room.child("loc/"+slot).set({lat:p.coords.latitude,lng:p.coords.longitude,name:$("who").value.trim(),at:Date.now()}).catch(e=>say(e.message)),()=>{stop();say("اسمح للتطبيق بالوصول للموقع")},{enableHighAccuracy:true})};
-if($("code").value&&$("who").value)$("join").onclick();
+$("join").onclick();
 })();

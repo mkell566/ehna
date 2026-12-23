@@ -1,6 +1,6 @@
 (()=>{
 const $=i=>document.getElementById(i),say=t=>$("phMsg").textContent=t;
-$("addPh").onclick=()=>say("لسه ما دخلتش بالكود: افتح «الموقع» ودوس «دخول». "+$("locMsg").textContent);
+$("addPh").onclick=()=>say("لسه مش متصل. "+$("locMsg").textContent);
 document.addEventListener("ehna",()=>{
 const ref=window.ehnaRoom.child("photos"),boxes={};
 say("صوركم الخاصة 💛");
