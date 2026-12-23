@@ -40,16 +40,39 @@ section{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filte
 #snd{position:fixed;top:12px;left:12px;z-index:5;border-radius:50%;width:46px;height:46px;padding:0}
 #pick{position:fixed;top:12px;left:66px;z-index:5;border-radius:50%;width:46px;height:46px;padding:0}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+<style>:root,:root{--bg:#061a1f;--card:#0d2a31;--ink:#f3efe4;--mute:#9dbab8;--line:#1f4c52;--a:#14b8a6;--b:#0e7490;--on:#fff;--g:#e9b872;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2080%2080%22%20width%3D%2280%22%20height%3D%2280%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9b872%22%20stroke-opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M40%208l9%2023%2023%209-23%209-9%2023-9-23-23-9%2023-9z%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2232%22%20height%3D%2232%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2232%22%20height%3D%2232%22%20transform%3D%22rotate%2845%2040%2040%29%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%220%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2280%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2214%22/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at top,#12545a,var(--bg) 60%) fixed;font-family:Cairo,system-ui,sans-serif}
+section{position:relative;border:1px solid #e9b87240;border-radius:28px;padding:22px 18px;box-shadow:0 14px 34px #0006;background:linear-gradient(160deg,#10343cee,#0a2228ee)}
+section:before,section:after{content:"";position:absolute;width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9b872%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M2%2046V16Q2%202%2016%202H46M8%2034V18Q8%208%2018%208H34%22/%3E%3Cpath%20d%3D%22M16%2012l3%205%205%203-5%203-3%205-3-5-5-3%205-3z%22%20fill%3D%22%23e9b872%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+section:before{top:6px;left:6px}section:after{bottom:6px;right:6px;transform:rotate(180deg)}
+h1{text-align:center;color:var(--g);font-size:40px}
+h2{text-align:center;color:var(--g);padding-bottom:18px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20160%2016%22%20width%3D%22160%22%20height%3D%2216%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9b872%22%3E%3Cpath%20d%3D%22M0%208H62M98%208H160%22/%3E%3Cpath%20d%3D%22M80%201l7%207-7%207-7-7zM66%208l4-4%204%204-4%204zM86%208l4-4%204%204-4%204z%22/%3E%3C/g%3E%3C/svg%3E") bottom center no-repeat}
+button,input,select,textarea{border-radius:999px;background:#08222899;transition:transform .2s,box-shadow .2s}textarea{border-radius:18px}
+button:active{transform:scale(.95)}input:focus,textarea:focus{outline:0;box-shadow:0 0 0 3px #14b8a655}
+.go,nav button[aria-current=true],.bubble,.hero{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on)}
+.hero{border:2px solid var(--g)}.clock div{background:#04141899;color:var(--g);text-shadow:none;border:1px solid #e9b87255}
+nav{background:#0a2228e6;backdrop-filter:blur(14px);border-color:#e9b87255;border-radius:30px}
+nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:8px 2px;border-radius:22px}
+.ic{width:23px;height:23px}#gate{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2080%2080%22%20width%3D%2280%22%20height%3D%2280%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9b872%22%20stroke-opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M40%208l9%2023%2023%209-23%209-9%2023-9-23-23-9%2023-9z%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2232%22%20height%3D%2232%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2232%22%20height%3D%2232%22%20transform%3D%22rotate%2845%2040%2040%29%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%220%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2280%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2214%22/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#04161b,#0f5c60)}#gate span{color:var(--g)}#gate span .ic{width:96px;height:96px}
+#snd,#pick{display:grid;place-items:center;color:var(--g);border-color:#e9b87277}
+.banner{text-align:center;margin:-4px 0 12px}.banner svg{width:110px;height:110px;color:var(--g)}.ring{transform-origin:60px 60px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#who,#code{flex:1 1 140px;text-align:center}#join,#share{flex:1;padding:12px}
+#locMsg{text-align:center;color:var(--mute)}
+#map{border:3px solid var(--g);border-radius:28px!important;box-shadow:0 0 0 6px #e9b87222,0 12px 30px #0008}
+</style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
-<div id="gate"><span>💞</span><h2 style="font-size:28px">إحنا</h2><button class="go" id="enter" style="font-size:20px;padding:12px 36px">ادخل</button></div>
+<div id="gate"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6.1-8 11-8 11z"/></svg></span><h2 style="font-size:28px">إحنا</h2><button class="go" id="enter" style="font-size:20px;padding:12px 36px">ادخل</button></div>
 <canvas id="bg" aria-hidden="true"></canvas>
-<button id="snd" aria-label="تشغيل أو إيقاف الموسيقى">🔇</button>
-<button id="pick" aria-label="اختار أغنيتك">🎵</button><input type="file" id="song" accept="audio/*" hidden>
+<button id="snd" aria-label="تشغيل أو إيقاف الموسيقى"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg></button>
+<button id="pick" aria-label="اختار أغنيتك"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><input type="file" id="song" accept="audio/*" hidden>
 <main>
-<h1 style="margin:4px 0">إحنا 💞</h1>
-<small>نسخة تجريبية: كل حاجة محفوظة على موبايلك بس</small>
+<h1 style="margin:4px 0">إحنا</h1>
+
 
 <div data-tab="home">
 <section class="hero"><span id="nextName"></span><div class="clock" id="nextClock"></div></section>
@@ -70,7 +93,7 @@ section{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filte
 <section><h2>رسالة مقفولة 🔒</h2><textarea id="letter" rows="3" style="width:100%" placeholder="اكتب رسالة تتفتح يوم المناسبة" aria-label="الرسالة"></textarea><div class="row"><select id="when" aria-label="تتفتح يوم"></select><button class="go" id="lock">اقفلها</button></div><div id="caps"></div></section>
 </div>
 
-<div data-tab="map" hidden><section><h2>موقعنا 📍</h2>
+<div data-tab="map" hidden><section><div class="banner"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true"><g class="ring"><circle cx="60" cy="60" r="55" stroke-dasharray="2 7" stroke-width="3"/><rect x="24" y="24" width="72" height="72"/><rect x="24" y="24" width="72" height="72" transform="rotate(45 60 60)"/></g><circle cx="60" cy="60" r="31" fill="#0e7490"/><path d="M60 79s-15-13-15-23a15 15 0 0 1 30 0c0 10-15 23-15 23z" fill="#e9b872"/><circle cx="60" cy="56" r="5" fill="#0d2a31"/></svg></div><h2>فين حبايبنا</h2>
 <div class="row"><input id="who" placeholder="اسمك" aria-label="اسمك"><input id="code" placeholder="الكود السري بينكم" aria-label="الكود السري" dir="ltr"><button class="go" id="join">دخول</button><button id="share" disabled>شارك موقعي</button></div>
 <p id="locMsg"></p><div id="map" hidden style="height:320px;border-radius:16px;direction:ltr"></div></section></div>
 
@@ -80,7 +103,7 @@ section{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filte
 <section><h2>الأذكار 📿</h2><div class="row" id="azTabs"></div><p><small>دوس على العدّاد مع كل مرة</small></p><div id="az"></div></section>
 </div>
 </main>
-<nav><button data-go="home" aria-current="true">الرئيسية</button><button data-go="fun">لحظاتنا</button><button data-go="map">الموقع</button><button data-go="chat">الشات</button><button data-go="deen">ديني</button></nav>
+<nav><button data-go="home" aria-current="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</button><button data-go="fun"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6.1-8 11-8 11z"/></svg>لحظاتنا</button><button data-go="map"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>الموقع</button><button data-go="chat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1.5-4.500A8 8 0 1 1 21 12z"/></svg>الشات</button><button data-go="deen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8.500 8.500 0 0 1 9 4a8.500 8.500 0 1 0 11 11z"/><path d="M17 4v4M15 6h4"/></svg>ديني</button></nav>
 <script>
 const $=i=>document.getElementById(i);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -129,8 +152,8 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.query
 const cv=$("bg"),cx=cv.getContext("2d");let W,H;
 const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener("resize",size);
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const parts=[...Array(34)].map((_,i)=>({x:Math.random(),y:Math.random(),s:10+Math.random()*18,v:.0005+Math.random()*.0012,c:["💗","💜","✨","🌸"][i%4],p:Math.random()*6}));
-const draw=t=>{cx.clearRect(0,0,W,H);cx.globalAlpha=.4;for(const q of parts){q.y-=still?0:q.v;if(q.y<-.05){q.y=1.05;q.x=Math.random()}cx.font=q.s+"px system-ui";cx.fillText(q.c,q.x*W+Math.sin(t/900+q.p)*18,q.y*H)}if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw);
+const parts=[...Array(34)].map((_,i)=>({x:Math.random(),y:Math.random(),s:10+Math.random()*18,v:.0005+Math.random()*.0012,c:["✦","❀","✧","❁"][i%4],p:Math.random()*6}));
+const draw=t=>{cx.clearRect(0,0,W,H);cx.globalAlpha=.4;cx.fillStyle="#e9b872";for(const q of parts){q.y-=still?0:q.v;if(q.y<-.05){q.y=1.05;q.x=Math.random()}cx.font=q.s+"px system-ui";cx.fillText(q.c,q.x*W+Math.sin(t/900+q.p)*18,q.y*H)}if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw);
 // موسيقى أصلية متولدة بالكود (صوت صندوق موسيقى)
 let ac,out,timer,step=0,next=0;
 const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]];
@@ -138,7 +161,7 @@ const note=(m,t,len,vol)=>{const o=ac.createOscillator(),g=ac.createGain();o.typ
 const play=()=>{while(next<ac.currentTime+.5){const ch=chords[(step/8|0)%4];if(step%8===0)ch.forEach(m=>note(m-12,next,3,.04));note(ch[[0,1,2,3,2,1,3,2][step%8]]+12,next,1.2,.09);step++;next+=.36}};
 let on=false;
 const song=new Audio("song.mp3");song.loop=true;let mine=true;
-const music=want=>{try{clearInterval(timer);song.pause();if(ac)ac.suspend();on=want;$("snd").textContent=on?"🔊":"🔇";if(!want)return;if(mine)return void song.play().catch(()=>{on=false;$("snd").textContent="🔇"});if(!ac){ac=new AudioContext();out=ac.createGain();out.connect(ac.destination)}ac.resume();next=ac.currentTime+.1;timer=setInterval(play,100);play()}catch(e){}};
+const music=want=>{try{clearInterval(timer);song.pause();if(ac)ac.suspend();on=want;$("snd").innerHTML=on?'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg>':'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>';if(!want)return;if(mine)return void song.play().catch(()=>{on=false;$("snd").innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>'});if(!ac){ac=new AudioContext();out=ac.createGain();out.connect(ac.destination)}ac.resume();next=ac.currentTime+.1;timer=setInterval(play,100);play()}catch(e){}};
 const setSong=f=>{if(song.src.startsWith("blob:"))URL.revokeObjectURL(song.src);song.src=URL.createObjectURL(f);mine=true};
 const store=(mode,fn)=>{try{const r=indexedDB.open("ehna",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>fn(r.result.transaction("f",mode).objectStore("f"))}catch(e){}};
 store("readonly",st=>{const g=st.get("song2");g.onsuccess=()=>{if(g.result){setSong(g.result);if(on)music(true)}}});

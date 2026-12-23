@@ -10,7 +10,7 @@ $("code").value=get("code");$("who").value=get("who");
 const show=data=>{for(const s of["a","b"]){const p=data&&data[s];
 if(!p){if(marks[s]){marks[s].remove();delete marks[s]}continue}
 const label=document.createElement("span");label.textContent=p.name+" • "+new Date(p.at).toLocaleString("ar-EG");
-if(!marks[s])marks[s]=L.circleMarker([p.lat,p.lng],{radius:11,color:s===slot?"#e0407b":"#7b4dff",fillOpacity:.9}).addTo(map).bindTooltip(label,{permanent:true});
+if(!marks[s])marks[s]=L.circleMarker([p.lat,p.lng],{radius:11,color:s===slot?"#e9b872":"#14b8a6",fillOpacity:.9}).addTo(map).bindTooltip(label,{permanent:true});
 else marks[s].setLatLng([p.lat,p.lng]).setTooltipContent(label)}
 const all=Object.values(marks);if(all.length)map.fitBounds(L.featureGroup(all).getBounds().pad(.4),{maxZoom:15})};
 $("join").onclick=async()=>{const code=$("code").value.trim(),who=$("who").value.trim();
