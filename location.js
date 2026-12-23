@@ -16,7 +16,8 @@ if(!p){if(marks[s]){marks[s].remove();delete marks[s]}continue}
 const label=document.createElement("span");label.textContent=p.name+" • "+new Date(p.at).toLocaleString("ar-EG");
 if(!marks[s])marks[s]=L.circleMarker([p.lat,p.lng],{radius:11,color:s===slot?"#e9b872":"#14b8a6",fillOpacity:.9}).addTo(map).bindTooltip(label,{permanent:true});
 else marks[s].setLatLng([p.lat,p.lng]).setTooltipContent(label)}
-const all=Object.values(marks);if(all.length)map.fitBounds(L.featureGroup(all).getBounds().pad(.4),{maxZoom:15})};
+const all=Object.values(marks);
+if(data&&data.a&&data.b){const{a,b}=data,r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2,km=12742*Math.asin(Math.sqrt(h));say("💞 المسافة بينكم حوالي "+(km<1?Math.round(km*1000)+" متر":km.toFixed(1)+" كم"))}if(all.length)map.fitBounds(L.featureGroup(all).getBounds().pad(.4),{maxZoom:15})};
 $("join").onclick=async()=>{const code=$("code").value.trim(),who=$("who").value.trim();
 if(!/^[A-Za-z0-9]{10,40}$/.test(code)||!who)return say("اكتب اسمك، وكود سري من 10 حروف أو أرقام إنجليزي على الأقل");
 try{say("جاري الدخول...");const{user}=await firebase.auth().signInAnonymously();room=db.ref("rooms/"+code);slot=null;

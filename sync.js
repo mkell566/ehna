@@ -8,6 +8,10 @@ const fail=e=>{partner.textContent="المزامنة واقفة: "+e.message};
 const put=(k,v)=>ref.child(k).set(JSON.stringify(v)).catch(fail);
 const change=(k,d,fn)=>ref.child(k).transaction(s=>{const next=fn(parse(s,d));return next===undefined?undefined:JSON.stringify(next)}).catch(fail);
 let data={};
+const day=()=>"ans_"+Math.floor(Date.now()/864e5)+"_";
+q("af").onsubmit=e=>{e.preventDefault();const t=q("ans").value.trim();if(!t)return;q("ans").value="";put(day()+me,t)};
+const paintAns=()=>{const mine=data[day()+me],k=Object.keys(data).find(k=>k.startsWith(day())&&k!==day()+me);
+q("ansOut").textContent=mine?"إنت: "+parse(mine,"")+(k?" • حبيبك: "+parse(data[k],""):" • مستني إجابته"):k?"حبيبك جاوب، جاوب عشان تشوف 👀":""};
 const coupons=[...q("coupons").children],cname=b=>b.textContent.replace(" ✓","");
 const paintCoupons=()=>coupons.forEach(b=>{const n=cname(b),u=used.includes(n);b.className=u?"":"go";b.textContent=u?n+" ✓":n});
 coupons.forEach(b=>b.onclick=()=>{const n=cname(b);change("coupons",used,a=>a.includes(n)?a.filter(x=>x!==n):[...a,n])});
@@ -33,7 +37,7 @@ if(data.list){items=get("list",[]);save("list",items);paintList()}
 if(data.caps){caps=get("caps",[]);save("caps",caps);drawCaps()}
 if(data.start){q("start").value=get("start","");save("start",q("start").value);count()}
 if(data.idea)q("idea").textContent=get("idea","");
-paintXo(get("xo",empty()));
+paintXo(get("xo",empty()));paintAns();
 const m=other("mood_");partner.textContent=m?"مود حبيبي: "+get(m,""):"";
 const l=other("lang_");herLang.textContent=l?"لغة حبيبي: "+get(l,""):"";
 const miss=get("miss",null);if(miss&&miss.from!==me&&miss.at>load("missSeen",0)){save("missSeen",miss.at);hearts();partner.textContent="وحشته! 💗 "+partner.textContent}};
