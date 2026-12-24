@@ -7,8 +7,8 @@ const cv=document.createElement("canvas");cv.style.cssText="width:100%;height:10
 const skip=document.createElement("button");skip.textContent="تخطي";
 skip.style.cssText="color:#12354f!important;position:absolute;bottom:28px;left:50%;translate:-50%;background:none;border:1px solid #4a9fe0;border-radius:99px;padding:6px 22px;font:inherit";
 box.append(cv,skip);document.body.append(box);
-const x=cv.getContext("2d"),d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;x.scale(d,d);
-const N=1100,R=Math.min(W,H);
+const x=cv.getContext("2d"),d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;x.scale(d,d);
+const N=innerWidth<700?500:900,R=Math.min(W,H);
 const heart=[...Array(N)].map((_,i)=>{const t=i/N*6.283*7,k=.82+Math.random()*.18,s=R/48*k;return[W/2+16*Math.sin(t)**3*s,H/2-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s]});
 const word=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});
 g.font=`700 ${Math.min(W*.34,190)}px Cairo,system-ui,sans-serif`;g.textAlign="center";g.textBaseline="middle";g.direction="ltr";g.fillText("MM",W/2,H/2);
@@ -24,7 +24,7 @@ if(s>2.4&&!text)text=word();
 if(s>4.6&&!boom){boom=true;ps.forEach(p=>{const a=Math.atan2(p.y-H/2,p.x-W/2);p.vx=Math.cos(a)*(6+Math.random()*16);p.vy=Math.sin(a)*(6+Math.random()*16)})}
 const goal=text||heart,beat=!text&&s>1.4?1+Math.max(0,Math.sin(s*9))*.05:1;
 ps.forEach((p,i)=>{if(boom){p.x+=p.vx;p.y+=p.vy}else{const[gx,gy]=goal[i];p.x+=(W/2+(gx-W/2)*beat-p.x)*.07;p.y+=(H/2+(gy-H/2)*beat-p.y)*.07}
-x.fillStyle=`hsl(${p.h},80%,${p.l}%)`;x.beginPath();x.arc(p.x,p.y,text&&!boom?p.s*.65:p.s,0,6.283);x.fill()});
+x.fillStyle=`hsl(${p.h},80%,${p.l}%)`;const r=text&&!boom?p.s*1.3:p.s*2;x.fillRect(p.x-r/2,p.y-r/2,r,r)});
 // حلقة نور بتتوسع
 if(s>4.6){x.strokeStyle=`rgba(47,127,196,${Math.max(0,1-(s-4.6)*2)})`;x.lineWidth=4;x.beginPath();x.arc(W/2,H/2,(s-4.6)*R*1.8,0,6.283);x.stroke()}
 if(s>5.1)end();requestAnimationFrame(loop)};

@@ -24,18 +24,18 @@ h1{color:#bffcff;text-shadow:0 0 8px #22e6ff,0 0 24px #22e6ff99,2px 0 #ff5fd288,
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`;
 document.head.append(css);
 const sections=[...document.querySelectorAll("section")];
-sections.forEach(s=>s.append($("div","holo")));
+
 const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);x.target.addEventListener("animationend",e=>{if(e.target===x.target)x.target.classList.remove("in")})}}));
 sections.forEach(s=>io.observe(s));
 let frame=0,active=null;
 const flat=()=>{if(active)active.style.transform="";active=null};
-document.addEventListener("pointermove",e=>{if(frame||document.body.classList.contains("lite"))return;frame=requestAnimationFrame(()=>{frame=0;const s=e.target.closest&&e.target.closest("section");if(s!==active)flat();if(!s||e.target.closest("input,select,#map,#log,#aiLog"))return flat();active=s;const r=s.getBoundingClientRect();s.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*5}deg)`})},{passive:true});
+document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||frame||document.body.classList.contains("lite"))return;frame=requestAnimationFrame(()=>{frame=0;const s=e.target.closest&&e.target.closest("section");if(s!==active)flat();if(!s||e.target.closest("input,select,#map,#log,#aiLog"))return flat();active=s;const r=s.getBoundingClientRect();s.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*5}deg)`})},{passive:true});
 ["pointerup","pointercancel","pointerleave"].forEach(n=>document.addEventListener(n,flat,{passive:true}));
 const home=document.querySelector('[data-tab="home"]'),stage=$("div","stage"),gem=$("div","gem");
 [0,60,120].forEach(a=>{const i=$("i");i.style.transform=`rotateY(${a}deg)`;gem.append(i)});
 gem.append($("b","","❤"));stage.append($("div","base"),gem);home.prepend(stage);
 gem.onclick=()=>{for(let i=0;i<16;i++){const h=$("span","pop3","❤"),a=i/16*6.283;h.style.setProperty("--x",Math.cos(a)*150+"px");h.style.setProperty("--y",Math.sin(a)*150+"px");document.body.append(h);setTimeout(()=>h.remove(),1000)}};
-const card=(tab,title)=>{const s=$("section");s.style.textAlign="center";s.append($("h2","",title),$("div","holo"));document.querySelector(`[data-tab="${tab}"]`).append(s);return s};
+const card=(tab,title)=>{const s=$("section");s.style.textAlign="center";s.append($("h2","",title));document.querySelector(`[data-tab="${tab}"]`).append(s);return s};
 const msgs=["وجودك بيفرق في يومي 💛","فخور بيك وبتعبك","خد نفس، انت ماشي صح","ابعت لحبيبك كلمة حلوة دلوقتي","ضحكتك أحلى حاجة","ادعي لنا النهارده 🤲","كل يوم سوا مكسب"];
 const gift=card("home","مفاجأة النهارده 🎁"),open=$("button","go","افتح"),out=$("p");gift.append(open,out);
 open.onclick=()=>{out.textContent=msgs[Math.floor(Date.now()/864e5)%msgs.length];gem.onclick()};

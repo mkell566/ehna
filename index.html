@@ -30,7 +30,7 @@ nav button{flex:1;border:0}nav button[aria-current=true]{background:linear-gradi
 @keyframes up{to{transform:translateY(-70vh);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.pop{display:none}}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-section{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);animation:in .5s ease both}
+section{background:color-mix(in srgb,var(--card) 82%,transparent);animation:in .5s ease both}
 @keyframes in{from{opacity:0;transform:translateY(16px)}}
 .hero{background:linear-gradient(135deg,var(--a),var(--b),var(--a));background-size:200% 200%;animation:flow 6s ease infinite alternate}
 @keyframes flow{to{background-position:100% 100%}}
@@ -53,7 +53,7 @@ button,input,select,textarea{border-radius:999px;background:#08222899;transition
 button:active{transform:scale(.95)}input:focus,textarea:focus{outline:0;box-shadow:0 0 0 3px #14b8a655}
 .go,nav button[aria-current=true],.bubble,.hero{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on)}
 .hero{border:2px solid var(--g)}.clock div{background:#04141899;color:var(--g);text-shadow:none;border:1px solid #e9b87255}
-nav{background:#0a2228e6;backdrop-filter:blur(14px);border-color:#e9b87255;border-radius:30px}
+nav{background:#0a2228e6;border-color:#e9b87255;border-radius:30px}
 nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:8px 2px;border-radius:22px}
 .ic{width:23px;height:23px}#gate{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2080%2080%22%20width%3D%2280%22%20height%3D%2280%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%235aaeea%22%20stroke-opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M40%208l9%2023%2023%209-23%209-9%2023-9-23-23-9%2023-9z%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2232%22%20height%3D%2232%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2232%22%20height%3D%2232%22%20transform%3D%22rotate%2845%2040%2040%29%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%220%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2280%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2214%22/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#04161b,#0f5c60)}#gate span{color:var(--g)}#gate span .ic{width:96px;height:96px}
 #snd,#pick{display:grid;place-items:center;color:var(--g);border-color:#e9b87277}
@@ -75,7 +75,7 @@ nav button{background:none;display:flex;flex-direction:column;align-items:center
 </head>
 <body>
 <div id="gate"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6.1-8 11-8 11z"/></svg></span><h2 style="font-size:28px">إحنا</h2><button class="go" id="enter" style="font-size:20px;padding:12px 36px">ادخل</button></div>
-<script src="intro.js?v=3"></script>
+<script src="intro.js?v=4"></script>
 <canvas id="bg" aria-hidden="true"></canvas>
 <button id="snd" aria-label="تشغيل أو إيقاف الموسيقى"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg></button>
 <button id="pick" aria-label="اختار أغنيتك"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><input type="file" id="song" accept="audio/*" hidden>
@@ -232,10 +232,9 @@ Object.keys(azkar).forEach(k=>{const b=el("button",k);b.onclick=()=>showAz(k);$(
 <script type="module" src="ai.js?v=17"></script>
 <script src="chat.js?v=5"></script>
 <script src="location.js?v=21"></script>
-<script src="ui3d.js?v=18"></script>
-<script src="theme.js?v=24"></script>
-<script src="couple.js?v=23"></script>
-<script src="holo.js?v=2"></script>
-<script src="touch3d.js?v=1"></script>
+<script src="ui3d.js?v=19"></script>
+<script src="theme.js?v=25"></script>
+<script src="couple.js?v=24"></script>
+<script src="touch3d.js?v=2"></script>
 </body>
 </html>
