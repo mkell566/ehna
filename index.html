@@ -106,6 +106,8 @@ nav button{background:none;display:flex;flex-direction:column;align-items:center
 <section><h2>الأذكار 📿</h2><div class="row" id="azTabs"></div><p><small>دوس على العدّاد مع كل مرة</small></p><div id="az"></div></section>
 </div>
 <div data-tab="study" hidden>
+<section><h2>اسأل الـ AI 🤖</h2><p><small>ممكن يغلط، فراجع من كتابك. ومتكتبش فيه حاجات خاصة.</small></p><div id="aiLog" style="max-height:45vh;overflow-y:auto"></div><form id="aiForm" class="row"><input id="aiMsg" placeholder="اسأل في المذاكرة" aria-label="سؤالك" style="flex:1;min-width:0"><button class="go">اسأل</button></form></section>
+<section><h2>نصايح للمذاكرة 💡</h2><details><summary style="padding:8px 0;color:var(--g)">النوم والصبح</summary><ul><li>ظبّط نومك على يومين أو تلاتة: اصحى قبل الفجر وصلّي واتمشى بره.</li><li>استغل من 5 لـ 9 الصبح في المذاكرة، وخد قيلولة أقل من 45 دقيقة.</li><li>من غير شاشات في السرير، وجهّز مذاكرة بكرة من بالليل.</li></ul></details><details><summary style="padding:8px 0;color:var(--g)">الامتحانات والمذاكرة</summary><ul><li>حل امتحانات من 9 لـ 11 الصبح كأنك في اللجنة، عشان تعرف نقط ضعفك وتظبط وقتك.</li><li>خلي نيتك واسعة، وذاكر بنظام البومودورو وفي الراحة ابعد عن النت.</li><li>نوّع بين حل المسائل والفهم والحفظ.</li></ul></details><details><summary style="padding:8px 0;color:var(--g)">الأكل والنفسية</summary><ul><li>فطار ثابت، ومتجربش أكل جديد يوم الامتحان.</li><li>أي مكملات زي أوميجا 3 أو فيتامين د تسأل عنها دكتور الأول.</li><li>قلل التجمعات والموبايل، وركز في اللي تقدر تعمله مش في النتيجة.</li><li>خد وقت تهدى فيه كل يوم، وراحة كل أسبوع.</li></ul></details><details><summary style="padding:8px 0;color:var(--g)">عادات يومية</summary><ul><li>خلي أوقات الصلاة هي فواصلك، والدش بيفوّقك أو يريّحك.</li><li>متبدأش كورسات جديدة بعيدة عن مذاكرتك قرب الامتحانات.</li><li>اعمل اللي عليك وسيب النتيجة على ربنا.</li></ul></details><p><a href="https://youtu.be/TD3wa_bCcWY" target="_blank" rel="noopener" style="color:var(--g)">شوف الفيديو كامل</a></p></section>
 <section><h2>مذاكرتي 📚</h2><p>ساعات المذاكرة في اليوم <input id="hours" type="number" min="1" max="12" style="width:80px"></p><p>أول امتحان <input id="exam" type="date"></p>
 <form id="sf" class="row"><input id="sname" placeholder="المادة" aria-label="المادة"><input id="sleft" type="number" min="1" placeholder="دروس باقية" aria-label="دروس باقية" style="width:120px"><select id="shard" aria-label="الصعوبة"><option value="1">سهلة</option><option value="2" selected>متوسطة</option><option value="3">صعبة</option></select><button class="go">ضيف</button></form><div id="subs"></div></section>
 <section><h2>جدول النهارده</h2><p id="pace"></p><div id="plan"></div><p style="text-align:center;font-size:34px" id="clockS"></p><button class="go" id="focus">ابدأ تركيز 45 دقيقة</button> <button id="ask">انسخ سؤال للـ AI</button><p id="askOut"></p></section>
@@ -213,12 +215,13 @@ Object.keys(azkar).forEach(k=>{const b=el("button",k);b.onclick=()=>showAz(k);$(
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=12"></script>
 <script src="photos.js?v=4"></script>
 <script src="sync.js?v=76"></script>
 <script src="notify.js?v=8"></script>
 <script src="fx.js?v=9"></script>
 <script src="study.js?v=10"></script>
+<script type="module" src="ai.js?v=12"></script>
 <script src="chat.js?v=5"></script>
 <script src="location.js?v=75"></script>
 </body>

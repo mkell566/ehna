@@ -7,3 +7,5 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "1071179409533",
   appId: "1:1071179409533:web:32df329c682c1996b6a914"
 };
+// مفتاح reCAPTCHA Enterprise الخاص بـ App Check (مفتاح الموقع، مش السري)
+window.RECAPTCHA_KEY = "";
