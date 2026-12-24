@@ -4,7 +4,8 @@ let chat;
 async function start(){
 const[{initializeApp},{getAI,getGenerativeModel,GoogleAIBackend},check]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-ai.js"),import(V+"firebase-app-check.js")]);
 const app=initializeApp(window.FIREBASE_CONFIG,"ai");
-if(window.RECAPTCHA_KEY)check.initializeAppCheck(app,{provider:new check.ReCaptchaEnterpriseProvider(window.RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true});
+if(window.RECAPTCHA_KEY){const ac=check.initializeAppCheck(app,{provider:new check.ReCaptchaEnterpriseProvider(window.RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true});
+try{await check.getToken(ac)}catch(e){throw new Error("App Check: "+e.message)}}
 const model=getGenerativeModel(getAI(app,{backend:new GoogleAIBackend()}),{model:"gemini-3.8-flash",systemInstruction:"أنت مساعد مذاكرة لطلبة الثانوية العامة في مصر. رد بالعربي باختصار ووضوح، اشرح خطوة خطوة، وساعد في تنظيم الوقت مع نوم وراحة كفاية. لو مش متأكد من معلومة قول كده."});
 return model.startChat();
 }
