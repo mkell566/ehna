@@ -33,11 +33,10 @@ css.textContent+=`
 .baby .bubble{background:linear-gradient(135deg,#3f8fd4,#5aaeea)!important;color:#fff!important}
 .baby .gem i{border-color:#3f8fd4;box-shadow:0 0 14px #7cc4f5}.baby .gem b,.baby .pop3{color:#3f8fd4;text-shadow:0 0 18px #7cc4f5}`;
 document.head.append(css);
-document.querySelector('meta[name="theme-color"]').content="#bfe2fd";
 const icons=[["#ff8a5b","#e11d74"],["#ff5f9e","#b5179e"],["#34d399","#0d9488"],["#60a5fa","#4f46e5"],["#fbbf24","#ea580c"],["#c084fc","#6d28d9"]];
 document.querySelectorAll("nav button").forEach((b,i)=>{b.style.setProperty("--c1",icons[i%6][0]);b.style.setProperty("--c2",icons[i%6][1])});
-let theme=get("theme2","بيبي بلو"),mood=get("mood3","ورد بيقع");
-const setTheme=n=>{const t=themes[n=themes[n]?n:"بيبي بلو"],r=document.documentElement.style;["--bg","--card","--a","--b","--g"].forEach((k,i)=>r.setProperty(k,t[i]));theme=n;put("theme2",n);document.documentElement.classList.toggle("baby",n==="بيبي بلو")};
+let theme=get("theme4","بيبي بلو"),mood=get("mood3","ورد بيقع");
+const setTheme=n=>{const t=themes[n=themes[n]?n:"بيبي بلو"],r=document.documentElement.style;["--bg","--card","--a","--b","--g"].forEach((k,i)=>r.setProperty(k,t[i]));theme=n;put("theme4",n);document.documentElement.classList.toggle("baby",n==="بيبي بلو")};
 const setMood=n=>{mood=n;put("mood3",n);document.querySelectorAll(".fall").forEach(e=>e.remove());const list=moods[n]||[];if(!list.length)return;
 for(let i=0;i<6;i++){const s=$("span","fall",list[i%list.length]);s.style.cssText=`left:${(i*37)%100}vw;font-size:${14+(i%4)*5}px;animation-duration:${9+(i%5)*2}s;animation-delay:-${i*1.3}s;opacity:.75`;document.body.append(s)}};
 const pal=$("div");pal.id="pal";pal.hidden=true;
@@ -45,6 +44,6 @@ const group=(title,obj,pick)=>{pal.append($("p","",title));Object.keys(obj).forE
 group("🎨 الألوان",themes,setTheme);group("✨ الأجواء",moods,setMood);
 const close=$("button","go","تمام");close.onclick=()=>pal.hidden=true;pal.append($("p"),close);
 const open=$("button","","🎨");open.setAttribute("aria-label","الألوان والأجواء");open.style.cssText="position:fixed;top:12px;left:228px;z-index:5;width:46px;height:46px;padding:0;border-radius:50%";open.onclick=()=>pal.hidden=!pal.hidden;
-document.body.append(open,pal);setTheme(theme);setMood(mood);
+document.body.append(open,pal);setTheme(theme);document.querySelector('meta[name="theme-color"]').content=(themes[theme]||themes["بيبي بلو"])[0];setMood(mood);
 let last=0;document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||Date.now()-last<90||document.body.classList.contains("lite"))return;last=Date.now();const h=$("span","trail","💗");h.style.left=e.clientX-8+"px";h.style.top=e.clientY-8+"px";document.body.append(h);setTimeout(()=>h.remove(),800)},{passive:true});
 })();
