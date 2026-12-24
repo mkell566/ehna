@@ -13,14 +13,14 @@ $("who").onchange=()=>set("who",$("who").value.trim());
 $("invite").onclick=async()=>{const u=location.origin+location.pathname+"#"+$("code").value;try{if(navigator.share)await navigator.share({url:u});else{await navigator.clipboard.writeText(u);say("اللينك اتنسخ، ابعته لحبيبك")}}catch(e){say(u)}};
 const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<2?"دلوقتي":m<60?`من ${m} د`:m<1440?`من ${Math.floor(m/60)} س`:`من ${Math.floor(m/1440)} يوم`};
-const face=p=>{const f=make("span","face");if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p.pic||"")){const i=new Image();i.src=p.pic;i.alt="";f.append(i)}else f.textContent="🧍";return f};
+const face=p=>{const f=make("span","face");const c=/^char:([mf])$/.exec(p.pic||"");if(c){f.classList.add("char");const i=new Image();i.src="char-"+c[1]+".png";i.alt="";f.append(i);return f}if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p.pic||"")){const i=new Image();i.src=p.pic;i.alt="";f.append(i)}else f.textContent="🧍";return f};
 let last=null,fitted=false;
 const fit=()=>{const all=Object.values(marks);if(all.length)map.fitBounds(L.featureGroup(all).getBounds().pad(.5),{maxZoom:16})};
 const show=data=>{last=data;const bar=$("people");bar.replaceChildren();let banner="";
 for(const s of["a","b"]){const p=data&&data[s];
 if(!p){if(marks[s]){marks[s].remove();delete marks[s]}continue}
 const box=make("div","pin"+(s===slot?" me":""));box.append(face(p),make("b","",(s===slot?"أنا":p.name)+" • "+ago(p.at)));if(p.home)box.append(make("em","","🏠"));
-const icon=L.divIcon({html:box,className:"",iconSize:[90,100],iconAnchor:[45,90]});
+const icon=L.divIcon({html:box,className:"",iconSize:[90,150],iconAnchor:[45,125]});
 if(!marks[s])marks[s]=L.marker([p.lat,p.lng],{icon}).addTo(map);else marks[s].setLatLng([p.lat,p.lng]).setIcon(icon);
 const btn=make("button");btn.setAttribute("aria-label",p.name);btn.append(face(p));btn.onclick=()=>map.flyTo([p.lat,p.lng],17);bar.append(btn);
 if(p.home&&s!==slot)banner="🏠 "+p.name+" في البيت"}
@@ -34,6 +34,7 @@ const send=()=>{if(!pos||watch===null)return;const h=home(),m={lat:pos.latitude,
 if(h&&Math.hypot(h[0]-m.lat,(h[1]-m.lng)*Math.cos(m.lat*Math.PI/180))*111000<150)m.home=true;
 if(get("face"))m.pic=get("face");room.child("loc/"+slot).set(m).catch(e=>say(e.message))};
 $("fit").onclick=fit;
+for(const c of["m","f"])$("char"+c).onclick=()=>{set("face","char:"+c);send();say("اتختارت شخصيتك ✓")};
 $("setHome").onclick=()=>{if(!pos)return say("شارك موقعك الأول، وبعدين دوس وانت في البيت");set("home",JSON.stringify([pos.latitude,pos.longitude]));send();say("اتحفظ البيت على موبايلك 🏠")};
 $("setFace").onclick=()=>$("faceFile").click();
 $("faceFile").onchange=async()=>{const f=$("faceFile").files[0];if(!f)return;try{const m=await createImageBitmap(f),c=document.createElement("canvas"),n=Math.min(m.width,m.height);c.width=c.height=128;c.getContext("2d").drawImage(m,(m.width-n)/2,(m.height-n)/2,n,n,0,0,128,128);set("face",c.toDataURL("image/jpeg",.75));send();say("صورتك اتغيرت ✓")}catch(e){say("الصورة ما اتقرتش")}};

@@ -65,6 +65,7 @@ nav button{background:none;display:flex;flex-direction:column;align-items:center
 .pin{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;direction:rtl;animation:bob 2.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
 .face{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#ff7ab6,#7c3aed);border:3px solid #fff;font-size:36px;box-shadow:0 8px 14px #000a}.pin.me .face{border-color:#3b82f6}.face img{width:100%;height:100%;object-fit:cover}
 .pin b{font-size:12px;background:#111e;color:#fff;padding:1px 9px;border-radius:10px;white-space:nowrap}.pin em{position:absolute;top:-6px;right:8px;font-size:22px;font-style:normal}
+.pin .face.char{width:60px;height:120px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 8px 6px #000a)}.face.char img{object-fit:contain}#people .face.char{overflow:hidden;width:62px;height:62px;border-radius:50%;background:#2e3a4d;border:3px solid #fff}#people .face.char img{object-fit:cover;object-position:top}
 #homeBar{background:#c9c41a;color:#fff;font-weight:700;border-radius:999px;padding:8px 16px;text-align:center}
 #people{display:flex;gap:10px;justify-content:center;margin:10px 0}#people button{padding:0;border:0;background:none}
 #locMsg{text-align:center;color:var(--mute)}
@@ -104,7 +105,7 @@ nav button{background:none;display:flex;flex-direction:column;align-items:center
 
 <div data-tab="map" hidden><section><div class="banner"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true"><g class="ring"><circle cx="60" cy="60" r="55" stroke-dasharray="2 7" stroke-width="3"/><rect x="24" y="24" width="72" height="72"/><rect x="24" y="24" width="72" height="72" transform="rotate(45 60 60)"/></g><circle cx="60" cy="60" r="31" fill="#0e7490"/><path d="M60 79s-15-13-15-23a15 15 0 0 1 30 0c0 10-15 23-15 23z" fill="#e9b872"/><circle cx="60" cy="56" r="5" fill="#0d2a31"/></svg></div><h2>فين حبايبنا</h2>
 <div class="row"><input id="who" placeholder="اسمك" aria-label="اسمك"><input id="code" placeholder="الكود السري بينكم" aria-label="الكود السري" dir="ltr" hidden><button class="go" id="join" hidden>دخول</button><button class="go" id="invite">ابعت لينك لحبيبك 💌</button><button id="share" disabled>شارك موقعي</button></div>
-<p id="locMsg"></p><p id="homeBar" hidden></p><div id="map" hidden style="height:62vh;min-height:360px;border-radius:16px;direction:ltr"></div><div id="people"></div><div class="row"><button id="fit">🧭 شوفنا الاتنين</button><button id="setFace">🙂 صورتي</button><button id="setHome">🏠 ده بيتي</button></div><input type="file" id="faceFile" accept="image/*" hidden></section></div>
+<p id="locMsg"></p><p id="homeBar" hidden></p><div id="map" hidden style="height:62vh;min-height:360px;border-radius:16px;direction:ltr"></div><div id="people"></div><div class="row"><button id="fit">🧭 شوفنا الاتنين</button><button id="charm">🧍‍♂️ أنا الولد</button><button id="charf">🧍‍♀️ أنا البنت</button><button id="setFace">🙂 صورتي</button><button id="setHome">🏠 ده بيتي</button></div><input type="file" id="faceFile" accept="image/*" hidden></section></div>
 
 <div data-tab="chat" hidden><section><h2>شاتنا</h2><div id="log" style="min-height:200px"></div><form id="f" class="row"><input id="msg" placeholder="اكتب رسالة" aria-label="رسالة" style="flex:1;min-width:0"><button class="go">إرسال</button></form></section></div>
 <div data-tab="deen" hidden>
@@ -229,7 +230,7 @@ Object.keys(azkar).forEach(k=>{const b=el("button",k);b.onclick=()=>showAz(k);$(
 <script src="study.js?v=10"></script>
 <script type="module" src="ai.js?v=17"></script>
 <script src="chat.js?v=5"></script>
-<script src="location.js?v=20"></script>
+<script src="location.js?v=21"></script>
 <script src="ui3d.js?v=18"></script>
 <script src="theme.js?v=19"></script>
 </body>
