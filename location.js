@@ -11,13 +11,32 @@ const fresh=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>"abcdef
 $("code").value=/^[A-Za-z0-9]{10,40}$/.test(h)?h:get("code")||fresh();$("who").value=get("who")||"حبيبي";set("code",$("code").value);
 $("who").onchange=()=>set("who",$("who").value.trim());
 $("invite").onclick=async()=>{const u=location.origin+location.pathname+"#"+$("code").value;try{if(navigator.share)await navigator.share({url:u});else{await navigator.clipboard.writeText(u);say("اللينك اتنسخ، ابعته لحبيبك")}}catch(e){say(u)}};
-const show=data=>{for(const s of["a","b"]){const p=data&&data[s];
+const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<2?"دلوقتي":m<60?`من ${m} د`:m<1440?`من ${Math.floor(m/60)} س`:`من ${Math.floor(m/1440)} يوم`};
+const face=p=>{const f=make("span","face");if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p.pic||"")){const i=new Image();i.src=p.pic;i.alt="";f.append(i)}else f.textContent="🧍";return f};
+let last=null,fitted=false;
+const fit=()=>{const all=Object.values(marks);if(all.length)map.fitBounds(L.featureGroup(all).getBounds().pad(.5),{maxZoom:16})};
+const show=data=>{last=data;const bar=$("people");bar.replaceChildren();let banner="";
+for(const s of["a","b"]){const p=data&&data[s];
 if(!p){if(marks[s]){marks[s].remove();delete marks[s]}continue}
-const label=document.createElement("span");label.textContent=p.name+" • "+new Date(p.at).toLocaleString("ar-EG");
-if(!marks[s])marks[s]=L.circleMarker([p.lat,p.lng],{radius:11,color:s===slot?"#e9b872":"#14b8a6",fillOpacity:.9}).addTo(map).bindTooltip(label,{permanent:true});
-else marks[s].setLatLng([p.lat,p.lng]).setTooltipContent(label)}
-const all=Object.values(marks);
-if(data&&data.a&&data.b){const{a,b}=data,r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2,km=12742*Math.asin(Math.sqrt(h));say("💞 المسافة بينكم حوالي "+(km<1?Math.round(km*1000)+" متر":km.toFixed(1)+" كم"))}if(all.length)map.fitBounds(L.featureGroup(all).getBounds().pad(.4),{maxZoom:15})};
+const box=make("div","pin"+(s===slot?" me":""));box.append(face(p),make("b","",(s===slot?"أنا":p.name)+" • "+ago(p.at)));if(p.home)box.append(make("em","","🏠"));
+const icon=L.divIcon({html:box,className:"",iconSize:[90,100],iconAnchor:[45,90]});
+if(!marks[s])marks[s]=L.marker([p.lat,p.lng],{icon}).addTo(map);else marks[s].setLatLng([p.lat,p.lng]).setIcon(icon);
+const btn=make("button");btn.setAttribute("aria-label",p.name);btn.append(face(p));btn.onclick=()=>map.flyTo([p.lat,p.lng],17);bar.append(btn);
+if(p.home&&s!==slot)banner="🏠 "+p.name+" في البيت"}
+$("homeBar").textContent=banner;$("homeBar").hidden=!banner;
+if(!fitted&&Object.keys(marks).length){fitted=true;fit()}
+if(data&&data.a&&data.b){const{a,b}=data,r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2,km=12742*Math.asin(Math.sqrt(h));say("💞 المسافة بينكم حوالي "+(km<1?Math.round(km*1000)+" متر":km.toFixed(1)+" كم"))}};
+setInterval(()=>{if(map&&last)show(last)},60000);
+let pos=null;
+const home=()=>{try{return JSON.parse(get("home"))}catch(e){return null}};
+const send=()=>{if(!pos||watch===null)return;const h=home(),m={lat:pos.latitude,lng:pos.longitude,name:$("who").value.trim().slice(0,30),at:Date.now()};
+if(h&&Math.hypot(h[0]-m.lat,(h[1]-m.lng)*Math.cos(m.lat*Math.PI/180))*111000<150)m.home=true;
+if(get("face"))m.pic=get("face");room.child("loc/"+slot).set(m).catch(e=>say(e.message))};
+$("fit").onclick=fit;
+$("setHome").onclick=()=>{if(!pos)return say("شارك موقعك الأول، وبعدين دوس وانت في البيت");set("home",JSON.stringify([pos.latitude,pos.longitude]));send();say("اتحفظ البيت على موبايلك 🏠")};
+$("setFace").onclick=()=>$("faceFile").click();
+$("faceFile").onchange=async()=>{const f=$("faceFile").files[0];if(!f)return;try{const m=await createImageBitmap(f),c=document.createElement("canvas"),n=Math.min(m.width,m.height);c.width=c.height=128;c.getContext("2d").drawImage(m,(m.width-n)/2,(m.height-n)/2,n,n,0,0,128,128);set("face",c.toDataURL("image/jpeg",.75));send();say("صورتك اتغيرت ✓")}catch(e){say("الصورة ما اتقرتش")}};
 $("join").onclick=async()=>{const code=$("code").value.trim(),who=$("who").value.trim();
 if(!/^[A-Za-z0-9]{10,40}$/.test(code)||!who)return say("اكتب اسمك، وكود سري من 10 حروف أو أرقام إنجليزي على الأقل");
 try{say("جاري الدخول...");const{user}=await firebase.auth().signInAnonymously();room=db.ref("rooms/"+code);slot=null;
@@ -29,6 +48,6 @@ room.child("loc").on("value",v=>show(v.val()));say("متصلين. دوس «شا�
 const stop=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;room.child("loc/"+slot).remove();$("share").textContent="شارك موقعي";say("المشاركة مقفولة")};
 $("share").onclick=()=>{if(watch!==null)return stop();
 $("share").textContent="وقّف المشاركة";say("موقعك بيتشارك طول ما التطبيق مفتوح");
-watch=navigator.geolocation.watchPosition(p=>room.child("loc/"+slot).set({lat:p.coords.latitude,lng:p.coords.longitude,name:$("who").value.trim(),at:Date.now()}).catch(e=>say(e.message)),()=>{stop();say("اسمح للتطبيق بالوصول للموقع")},{enableHighAccuracy:true})};
+watch=navigator.geolocation.watchPosition(p=>{pos=p.coords;send()},()=>{stop();say("اسمح للتطبيق بالوصول للموقع")},{enableHighAccuracy:true})};
 $("join").onclick();
 })();
