@@ -8,4 +8,4 @@ window.FIREBASE_CONFIG = {
   appId: "1:1071179409533:web:32df329c682c1996b6a914"
 };
 // مفتاح reCAPTCHA Enterprise الخاص بـ App Check (مفتاح الموقع، مش السري)
-window.RECAPTCHA_KEY = "";
+window.RECAPTCHA_KEY = "6Ld0NlAuAAAAAN-DejuLIggDjG5BPXzb5n8VahKx";
