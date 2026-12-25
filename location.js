@@ -44,7 +44,9 @@ try{say("جاري الدخول...");const{user}=await firebase.auth().signInAnon
 for(const s of["a","b"]){try{await room.child("slots/"+s).set(user.uid);slot=s;break}catch(e){}}
 if(!slot)return say("الكود ده عليه موبايلين بالفعل، اختاروا كود جديد");
 window.ehnaRoom=room;document.dispatchEvent(new Event("ehna"));set("code",code);set("who",who);$("join").disabled=true;$("share").disabled=false;
-if(!map){$("map").hidden=false;map=L.map("map").setView([31.04,31.38],9);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map)}
+if(!map){$("map").hidden=false;map=L.map("map").setView([31.04,31.38],9);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+// الخريطة بتتعمل وقسمها مستخبي، فلازم تعيد حساب مقاسها أول ما تظهر
+new ResizeObserver(()=>{if($("map").offsetWidth){map.invalidateSize();fit()}}).observe($("map"))}
 room.child("loc").on("value",v=>show(v.val()));say("متصلين. دوس «شارك موقعي» لو حابب")}catch(e){say("حصلت مشكلة: "+e.message)}};
 const stop=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;room.child("loc/"+slot).remove();$("share").textContent="شارك موقعي";say("المشاركة مقفولة")};
 $("share").onclick=()=>{if(watch!==null)return stop();
