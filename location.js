@@ -7,6 +7,7 @@ firebase.initializeApp(cfg);
 const db=firebase.database(),marks={};let room,slot,watch=null,map;
 const get=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 $("code").value=get("code");$("who").value=get("who")||"حبيبي";
+$("code").oninput=()=>{$("join").disabled=false};
 $("who").onchange=()=>set("who",$("who").value.trim());
 $("invite").onclick=async()=>{const c=$("code").value.trim();if(!c)return say("اكتب الكود الأول");try{await navigator.clipboard.writeText(c);say("الكود اتنسخ، ابعته لحبيبك")}catch(e){say(c)}};
 const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -15,7 +16,7 @@ const face=p=>{const f=make("span","face");const c=/^char:([mf])$/.exec(p.pic||"
 let last=null,fitted=false;
 const fit=()=>{const all=Object.values(marks);if(all.length)map.fitBounds(L.featureGroup(all).getBounds().pad(.5),{maxZoom:16})};
 const show=data=>{last=data;const bar=$("people");bar.replaceChildren();let banner="";
-for(const s of["a","b"]){const p=data&&data[s];
+for(const s of["a","b","c"]){const p=data&&data[s];
 if(!p){if(marks[s]){marks[s].remove();delete marks[s]}continue}
 const box=make("div","pin"+(s===slot?" me":""));box.append(face(p),make("b","",(s===slot?"أنا":p.name)+" • "+ago(p.at)));if(p.home)box.append(make("em","","🏠"));
 const icon=L.divIcon({html:box,className:"",iconSize:[90,150],iconAnchor:[45,125]});
@@ -24,7 +25,8 @@ const btn=make("button");btn.setAttribute("aria-label",p.name);btn.append(face(p
 if(p.home&&s!==slot)banner="🏠 "+p.name+" في البيت"}
 $("homeBar").textContent=banner;$("homeBar").hidden=!banner;
 if(!fitted&&Object.keys(marks).length){fitted=true;fit()}
-if(data&&data.a&&data.b){const{a,b}=data,r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2,km=12742*Math.asin(Math.sqrt(h));say("💞 المسافة بينكم حوالي "+(km<1?Math.round(km*1000)+" متر":km.toFixed(1)+" كم"))}};
+const a=data&&data[slot],b=data&&["a","b","c"].filter(k=>k!==slot).map(k=>data[k]).find(Boolean);
+if(a&&b){const r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2,km=12742*Math.asin(Math.sqrt(h));say("💞 المسافة بينكم حوالي "+(km<1?Math.round(km*1000)+" متر":km.toFixed(1)+" كم"))}};
 setInterval(()=>{if(map&&last)show(last)},60000);
 let pos=null;
 const home=()=>{try{return JSON.parse(get("home"))}catch(e){return null}};
@@ -38,9 +40,10 @@ $("setFace").onclick=()=>$("faceFile").click();
 $("faceFile").onchange=async()=>{const f=$("faceFile").files[0];if(!f)return;try{const m=await createImageBitmap(f),c=document.createElement("canvas"),n=Math.min(m.width,m.height);c.width=c.height=128;c.getContext("2d").drawImage(m,(m.width-n)/2,(m.height-n)/2,n,n,0,0,128,128);set("face",c.toDataURL("image/jpeg",.75));send();say("صورتك اتغيرت ✓")}catch(e){say("الصورة ما اتقرتش")}};
 $("join").onclick=async()=>{const code=$("code").value.trim(),who=$("who").value.trim();
 if(!/^[A-Za-z0-9]{10,40}$/.test(code)||!who)return say("اكتب اسمك، وكود سري من 10 حروف أو أرقام إنجليزي على الأقل");
+if(window.ehnaRoom){set("code",code);set("who",who);return location.reload()}
 try{say("جاري الدخول...");const{user}=await firebase.auth().signInAnonymously();room=db.ref("rooms/"+code);slot=null;
-for(const s of["a","b"]){try{await room.child("slots/"+s).set(user.uid);slot=s;break}catch(e){}}
-if(!slot)return say("الكود ده عليه موبايلين بالفعل، اختاروا كود جديد");
+for(const s of["a","b","c"]){try{await room.child("slots/"+s).set(user.uid);slot=s;break}catch(e){}}
+if(!slot)return say("الكود ده عليه 3 أجهزة بالفعل، اختاروا كود جديد");
 window.ehnaRoom=room;document.dispatchEvent(new Event("ehna"));set("code",code);set("who",who);$("join").disabled=true;$("share").disabled=false;
 if(!map){$("map").hidden=false;map=L.map("map").setView([31.04,31.38],9);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
 // الخريطة بتتعمل وقسمها مستخبي، فلازم تعيد حساب مقاسها أول ما تظهر

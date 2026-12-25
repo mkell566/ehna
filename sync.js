@@ -8,7 +8,7 @@ const fail=e=>{partner.textContent="المزامنة واقفة: "+e.message};
 const put=(k,v)=>ref.child(k).set(JSON.stringify(v)).catch(fail);
 const change=(k,d,fn)=>ref.child(k).transaction(s=>{const next=fn(parse(s,d));return next===undefined?undefined:JSON.stringify(next)}).catch(fail);
 let data={};
-const day=()=>"ans_"+Math.floor(Date.now()/864e5)+"_";
+const day=()=>"ans_"+Math.floor(new Date().setHours(0,0,0,0)/864e5)+"_";
 q("af").onsubmit=e=>{e.preventDefault();const t=q("ans").value.trim();if(!t)return;q("ans").value="";put(day()+me,t)};
 const paintAns=()=>{const mine=data[day()+me],k=Object.keys(data).find(k=>k.startsWith(day())&&k!==day()+me);
 q("ansOut").textContent=mine?"إنت: "+parse(mine,"")+(k?" • "+ehnaOther()+": "+parse(data[k],""):" • مستني إجابته"):k?ehnaOther()+" رد على السؤال، جاوب عشان تشوف 👀":""};
