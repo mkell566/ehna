@@ -6,11 +6,9 @@ if(!window.firebase||!window.L)return say("محتاج نت عشان الخريط
 firebase.initializeApp(cfg);
 const db=firebase.database(),marks={};let room,slot,watch=null,map;
 const get=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const h=location.hash.slice(1);
-const fresh=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>"abcdefghjkmnpqrstuvwxyz23456789"[x%31]).join("");
-$("code").value=/^[A-Za-z0-9]{10,40}$/.test(h)?h:get("code")||fresh();$("who").value=get("who")||"حبيبي";set("code",$("code").value);
+$("code").value=get("code");$("who").value=get("who")||"حبيبي";
 $("who").onchange=()=>set("who",$("who").value.trim());
-$("invite").onclick=async()=>{const u=location.origin+location.pathname+"#"+$("code").value;try{if(navigator.share)await navigator.share({url:u});else{await navigator.clipboard.writeText(u);say("اللينك اتنسخ، ابعته لحبيبك")}}catch(e){say(u)}};
+$("invite").onclick=async()=>{const c=$("code").value.trim();if(!c)return say("اكتب الكود الأول");try{await navigator.clipboard.writeText(c);say("الكود اتنسخ، ابعته لحبيبك")}catch(e){say(c)}};
 const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<2?"دلوقتي":m<60?`من ${m} د`:m<1440?`من ${Math.floor(m/60)} س`:`من ${Math.floor(m/1440)} يوم`};
 const face=p=>{const f=make("span","face");const c=/^char:([mf])$/.exec(p.pic||"");if(c){f.classList.add("char");const i=new Image();i.src="char-"+c[1]+".png";i.alt="";f.append(i);return f}if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p.pic||"")){const i=new Image();i.src=p.pic;i.alt="";f.append(i)}else f.textContent="🧍";return f};
@@ -52,5 +50,5 @@ const stop=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=nu
 $("share").onclick=()=>{if(watch!==null)return stop();
 $("share").textContent="وقّف المشاركة";say("موقعك بيتشارك طول ما التطبيق مفتوح");
 watch=navigator.geolocation.watchPosition(p=>{pos=p.coords;send()},()=>{stop();say("اسمح للتطبيق بالوصول للموقع")},{enableHighAccuracy:true})};
-$("join").onclick();
+if(get("code"))$("join").onclick();else say("اكتبوا نفس الكود السري على الموبايلين ودوسوا دخول");
 })();

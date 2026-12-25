@@ -106,7 +106,7 @@ nav button{background:none;display:flex;flex-direction:column;align-items:center
 </div>
 
 <div data-tab="map" hidden><section><div class="banner"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true"><g class="ring"><circle cx="60" cy="60" r="55" stroke-dasharray="2 7" stroke-width="3"/><rect x="24" y="24" width="72" height="72"/><rect x="24" y="24" width="72" height="72" transform="rotate(45 60 60)"/></g><circle cx="60" cy="60" r="31" fill="#0e7490"/><path d="M60 79s-15-13-15-23a15 15 0 0 1 30 0c0 10-15 23-15 23z" fill="#e9b872"/><circle cx="60" cy="56" r="5" fill="#0d2a31"/></svg></div><h2>فين حبايبنا</h2>
-<div class="row"><input id="who" placeholder="اسمك" aria-label="اسمك"><input id="code" placeholder="الكود السري بينكم" aria-label="الكود السري" dir="ltr" hidden><button class="go" id="join" hidden>دخول</button><button class="go" id="invite">ابعت لينك لحبيبك 💌</button><button id="share" disabled>شارك موقعي</button></div>
+<div class="row"><input id="who" placeholder="اسمك" aria-label="اسمك"><input id="code" placeholder="الكود السري بينكم" aria-label="الكود السري" dir="ltr"><button class="go" id="join">دخول</button><button class="go" id="invite">انسخ الكود 📋</button><button id="share" disabled>شارك موقعي</button></div>
 <p id="locMsg"></p><p id="homeBar" hidden></p><div id="map" hidden style="height:62vh;min-height:360px;border-radius:16px;direction:ltr"></div><div id="people"></div><div class="row"><button id="fit">🧭 شوفنا الاتنين</button><button id="charm">🧍‍♂️ أنا الولد</button><button id="charf">🧍‍♀️ أنا البنت</button><button id="setFace">🙂 صورتي</button><button id="setHome">🏠 ده بيتي</button></div><input type="file" id="faceFile" accept="image/*" hidden></section></div>
 
 <div data-tab="chat" hidden><section><h2>شاتنا</h2><div id="log" style="min-height:200px"></div><form id="f" class="row"><input id="msg" placeholder="اكتب رسالة" aria-label="رسالة" style="flex:1;min-width:0"><button class="go">إرسال</button></form></section></div>
@@ -233,7 +233,7 @@ Object.keys(azkar).forEach(k=>{const b=el("button",k);b.onclick=()=>showAz(k);$(
 <script src="study.js?v=10"></script>
 <script type="module" src="ai.js?v=17"></script>
 <script src="chat.js?v=5"></script>
-<script src="location.js?v=22"></script>
+<script src="location.js?v=code1"></script>
 <script src="ui3d.js?v=19"></script>
 <script src="theme.js?v=27"></script>
 <script src="couple.js?v=24"></script>
