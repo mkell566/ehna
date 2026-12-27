@@ -206,20 +206,9 @@ const drawTimes=()=>{const now=new Date(),c=cities[$("city").value]||cities[0],l
 $("pday").textContent=now.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
 $("times").replaceChildren(...list.map(([n,t])=>{const r=el("div","",nx&&nx[0]===n?"bubble":"");r.style.cssText="display:flex;justify-content:space-between;width:auto;max-width:none;padding:4px 12px";r.append(el("span",n),el("span",fmt(t)));return r}))};
 $("city").onchange=()=>{save("city",$("city").value);drawTimes()};drawTimes();setInterval(drawTimes,30000);
-const kursi=["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1];
-const quls=["سورة الإخلاص وسورة الفلق وسورة الناس",3];
-const sayyid=["اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",1];
-const bism=["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",3];
-const radit=["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً",3];
-const azkar={
-"الصباح":[kursi,quls,["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",1],sayyid,bism,radit,["سبحان الله وبحمده",100]],
-"المساء":[kursi,quls,["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",1],sayyid,bism,radit,["أعوذ بكلمات الله التامات من شر ما خلق",3]],
-"بعد الصلاة":[["أستغفر الله",3],["اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام",1],["سبحان الله",33],["الحمد لله",33],["الله أكبر",33],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",1],kursi],
-"النوم":[["باسمك اللهم أموت وأحيا",1],kursi,quls,["اللهم قني عذابك يوم تبعث عبادك",3],["سبحان الله",33],["الحمد لله",33],["الله أكبر",34]]};
-const showAz=k=>{[...$("azTabs").children].forEach(b=>b.className=b.textContent===k?"go":"");$("az").replaceChildren(...azkar[k].map(([t,num])=>{let left=num;const d=el("div",""),b=el("button",String(num),"go");d.style.cssText="border-bottom:1px solid var(--line);padding:10px 0";b.onclick=()=>{if(left>0)left--;b.textContent=left||"✓"};d.append(el("p",t),b);return d}))};
-Object.keys(azkar).forEach(k=>{const b=el("button",k);b.onclick=()=>showAz(k);$("azTabs").append(b)});showAz(new Date().getHours()<15?"الصباح":"المساء");
+
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script src="azkar.js?v=1"></script> <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
