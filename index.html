@@ -76,7 +76,7 @@ nav button{background:none;display:flex;flex-direction:column;align-items:center
 </head>
 <body>
 <div id="gate"><div class="pair"><img src="char-f.png" alt=""><img src="char-m.png" alt=""></div><h2 style="font-size:28px">ميدو و مريومه 💙</h2><button class="go" id="enter" style="font-size:20px;padding:12px 36px">ادخل</button></div>
-<script src="intro.js?v=7"></script>
+<script src="intro.js?v=8"></script>
 <canvas id="bg" aria-hidden="true"></canvas>
 <button id="snd" aria-label="تشغيل أو إيقاف الموسيقى"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg></button>
 <button id="pick" aria-label="اختار أغنيتك"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><input type="file" id="song" accept="audio/*" hidden>
@@ -172,7 +172,7 @@ const cv=$("bg"),cx=cv.getContext("2d");let W,H;
 const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener("resize",size);
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const parts=[...Array(34)].map((_,i)=>({x:Math.random(),y:Math.random(),s:10+Math.random()*18,v:.0005+Math.random()*.0012,c:["✦","❀","✧","❁"][i%4],p:Math.random()*6}));
-const draw=t=>{cx.clearRect(0,0,W,H);cx.globalAlpha=.4;cx.fillStyle=document.documentElement.classList.contains("baby")?"#ffffff":"#e9b872";for(const q of parts){q.y-=still?0:q.v;if(q.y<-.05){q.y=1.05;q.x=Math.random()}cx.font=q.s+"px system-ui";cx.fillText(q.c,q.x*W+Math.sin(t/900+q.p)*18,q.y*H)}if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw);
+const draw=t=>{cx.clearRect(0,0,W,H);cx.globalAlpha=.4;cx.fillStyle=document.documentElement.classList.contains("baby")?"#ffffff":"#e9b872";for(const q of parts){q.y-=still?0:q.v;if(q.y<-.05){q.y=1.05;q.x=Math.random()}cx.font=q.s+"px system-ui";cx.fillText(q.c,q.x*W+Math.sin(t/900+q.p)*18,q.y*H)}if(!still&&!matchMedia("(pointer:coarse)").matches)requestAnimationFrame(draw)};requestAnimationFrame(draw);
 // موسيقى أصلية متولدة بالكود (صوت صندوق موسيقى)
 let ac,out,timer,step=0,next=0;
 const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]];
@@ -218,14 +218,14 @@ $("city").onchange=()=>{save("city",$("city").value);drawTimes()};drawTimes();se
 <script src="photos.js?v=4"></script>
 <script src="sync.js?v=78"></script>
 <script src="notify.js?v=9"></script>
-<script src="fx.js?v=9"></script>
+<script src="fx.js?v=10"></script>
 <script src="study.js?v=10"></script>
 <script type="module" src="ai.js?v=17"></script>
 <script src="chat.js?v=5"></script>
 <script src="location.js?v=three1"></script>
 <script src="ui3d.js?v=19"></script>
-<script src="theme.js?v=29"></script><script src="home.js?v=1"></script>
+<script src="theme.js?v=29"></script><script src="home.js?v=2"></script>
 <script src="couple.js?v=24"></script>
-<script src="touch3d.js?v=2"></script>
+<script src="touch3d.js?v=3"></script>
 </body>
 </html>

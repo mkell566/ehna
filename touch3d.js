@@ -25,7 +25,7 @@ const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 const at=(cx,cy)=>{held=true;tx=clamp(cx/innerWidth*2-1);ty=clamp(cy/innerHeight*2-1);kick()};
 const touch=e=>{if(e.target.closest("#map,nav,#gate"))return;at(e.touches[0].clientX,e.touches[0].clientY)};
 const release=()=>{held=false;kick()};
-addEventListener("touchstart",touch,{passive:true});addEventListener("touchmove",touch,{passive:true});
+addEventListener("touchstart",touch,{passive:true});
 addEventListener("touchend",release,{passive:true});addEventListener("touchcancel",release,{passive:true});
 addEventListener("pointermove",e=>{if(e.pointerType==="mouse")at(e.clientX,e.clientY)},{passive:true});
 document.documentElement.addEventListener("mouseleave",release);

@@ -5,6 +5,8 @@ const css=document.createElement("style");css.textContent=`
 #homeIcons button:nth-child(4){grid-column:2/span 2}
 #homeIcons .ic{width:56px;height:56px;padding:12px;box-sizing:border-box;border-radius:18px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2))}
 .baby #homeIcons .ic{background:linear-gradient(145deg,#8fd0ff,#3f8fd4);box-shadow:0 4px 0 #2f6f9f}`;
+css.textContent+=`
+@media (pointer:coarse){.fall,#bg,.holo{display:none!important}.bgc{animation:none!important}section{backdrop-filter:none!important}}`;
 document.head.append(css);
 const box=document.createElement("div");box.id="homeIcons";
 for(const b of document.querySelectorAll("nav button:not([data-go=home])")){
