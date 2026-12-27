@@ -7,7 +7,7 @@ const css=mk("style");css.textContent=`
 .xcards button{height:130px;font-size:30px;transition:transform .5s}.xcards button.on{font-size:16px;transform:rotateY(360deg)}
 .xover{position:fixed;inset:0;z-index:45;background:#14072ee8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
 .xover p{white-space:pre-wrap;max-width:360px;line-height:2}
-#xplay{position:fixed;left:14px;right:14px;bottom:100px;max-width:420px;margin:auto;z-index:9;display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+#xplay{position:sticky;top:64px;margin:0 0 8px;z-index:9;display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 #xplay progress{flex:1;height:6px}`;
 document.head.append(css);
 const sec=title=>{const s=mk("section","","xs");s.append(mk("h2",title));return s},all=[];
@@ -47,7 +47,8 @@ document.querySelector('[data-tab="fun"]').prepend(...all);
 if(get("x_pass")){const o=mk("div","","xover"),i=mk("input"),b=mk("button","يلا افتح ❤️","go");o.style.cssText="z-index:60;background:#1c0b3d";i.type="password";i.placeholder="الباسورد";
 b.onclick=()=>{if(i.value.trim()===get("x_pass"))o.remove();else{i.value="";i.placeholder="غلط، جرّب تاني"}};o.append(mk("h2","جاهز؟ 🤔"),i,b);document.body.append(o)}
 // شريط الأغنية
-const bar=mk("div");bar.id="xplay";const pb=mk("button","▶"),pr=mk("progress");pr.max=1;pr.value=0;bar.append(pb,mk("small","أغنيتنا ❤️"),pr);document.body.append(bar);
+const bar=mk("div");bar.id="xplay";const pb=mk("button","▶"),pr=mk("progress");pr.max=1;pr.value=0;bar.append(pb,mk("small","أغنيتنا ❤️"),pr);document.querySelector("main").prepend(bar);
 pb.onclick=()=>music(!on);setInterval(()=>{pb.textContent=on?"⏸":"▶";pr.value=song.duration?song.currentTime/song.duration:0},500);
-document.querySelector("main").style.paddingBottom="170px";
+// الأغنية تشتغل لوحدها، ولو المتصفح منعها تشتغل مع أول لمسة
+const first=e=>{removeEventListener("click",first,true);if(!on&&!e.target.closest("#snd,#xplay"))music(true)};addEventListener("click",first,true);music(true);
 })();
